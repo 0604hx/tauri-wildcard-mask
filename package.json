@@ -24,6 +24,7 @@
     "devDependencies": {
         "@rsbuild/core": "^1.4.15",
         "@rsbuild/plugin-vue": "^1.1.1",
+        "@tauri-apps/api": "^2.7.0",
         "@tauri-apps/cli": "^2.7.1",
         "dayjs": "^1.11.13",
         "lucide-vue-next": "^0.536.0",

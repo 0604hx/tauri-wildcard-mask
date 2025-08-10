@@ -37,3 +37,6 @@ body {
 .p10 {
     padding: 10px;
 }
+.clickable {
+    cursor: pointer;
+}
