@@ -42,12 +42,15 @@
     const bean = reactive({ ip:undefined, mask:undefined })
     let ips = ref([])
 
-    const calc = ()=>{
+    const check = ()=>new Promise(ok=>{
         if(!bean.ip || !bean.mask)
             return message.warning(`IP及通配符掩码必须填写`)
+        ok()
+    })
 
+    const calc = ()=>check().then(()=>{
         invoke('calculate', bean).then(list=>ips.value=list).catch(e=>message.error(e))
-    }
+    })
     const copy = ip=> {
         if(!!ip){
             navigator.clipboard.writeText(ip)
@@ -59,8 +62,7 @@
         }
     }
 
-    const toNote = ()=>{
-        // invoke("greet", { name:"集成显卡"}).then(msg=>message.success("来自后端回复："+msg))
-        message.info(`该功能正在开发中...`)
-    }
+    const toNote = ()=> check().then(()=> {
+        invoke("save_txt", { ip: bean.ip, mask:bean.mask, ips: ips.value }).then(name=>message.success(`操作成功`))
+    })
 </script>

@@ -1,5 +1,8 @@
+use std::fs;
 use std::net::Ipv4Addr;
 use std::str::FromStr;
+
+use tauri_plugin_opener::OpenerExt;
 
 #[tauri::command]
 fn greet(name:String)-> String {
@@ -89,6 +92,37 @@ fn calculate(ip:String, mask:String)->Result<Vec<Ipv4Addr>, String> {
     Ok(matching_ips)
 }
 
+#[tauri::command]
+fn save_txt(ip:String, mask:String, ips:Vec<String>, filename: Option<String>, app: tauri::AppHandle)-> Result<String, String> {
+    // 获取当前 exe 路径
+    let exe_path = std::env::current_exe().map_err(|e| e.to_string())?;
+    // 获取 exe 所在目录
+    let exe_dir = exe_path.parent().ok_or("无法获取程序所在目录")?;
+
+    let filename = filename.unwrap_or_else(|| "temp.txt".to_string());
+    let file_path = exe_dir.join(&filename);
+
+    let mut lines = String::new();
+    lines.push_str(&format!("{}\n\n", app.package_info().name.clone()));
+    lines.push_str(&format!("程序作者\t{}\n", app.package_info().authors));
+    lines.push_str("开源代码\thttps://gitcode.com/ssrc0604hx/tauri-wildcard-mask\n");
+    lines.push_str("\n");
+    lines.push_str(&format!("IP地址\t{}\n", ip));
+    lines.push_str(&format!("掩码地址\t{}\n", mask));
+    lines.push_str("匹配地址\n");
+    for row in ips {
+        lines.push_str(&format!("\t\t{}\n", row));
+    }
+
+    fs::write(&file_path, lines).map_err(|e| e.to_string())?;
+
+    if let Err(e) = app.opener().open_path(file_path.to_string_lossy().to_string(), None::<&str>) {
+        eprintln!("打开文件{}失败：{}", file_path.display(), e);
+    }
+
+    Ok(filename)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -101,7 +135,8 @@ pub fn run() {
         //     }
         //     Ok(())
         // })
-        .invoke_handler(tauri::generate_handler![greet, calculate])
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![greet, calculate, save_txt])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
