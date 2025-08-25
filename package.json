@@ -1,9 +1,9 @@
 {
     "name": "tauri-wildcard-mask",
     "cnName": "通配符计算工具",
-    "version": "25.6.20",
+    "version": "25.8.10",
     "description": "基于 Tauri2、Vue3 的通配符掩码计算工具",
-    "main": "electron/main.js",
+    "main": "src/index.js",
     "type": "module",
     "scripts": {
         "ui": "rsbuild dev",
@@ -12,7 +12,6 @@
     "keywords": [
         "Tauri",
         "Vue3",
-        "Sharp.js",
         "通配符掩码"
     ],
     "author": "集成显卡/0604hx",
@@ -22,15 +21,15 @@
     },
     "license": "MIT",
     "devDependencies": {
-        "@rsbuild/core": "^1.4.15",
-        "@rsbuild/plugin-vue": "^1.1.1",
-        "@tauri-apps/api": "^2.7.0",
-        "@tauri-apps/cli": "^2.7.1",
+        "@rsbuild/core": "^1.4.16",
+        "@rsbuild/plugin-vue": "^1.1.2",
+        "@tauri-apps/api": "^2.8.0",
+        "@tauri-apps/cli": "^2.8.2",
         "dayjs": "^1.11.13",
-        "lucide-vue-next": "^0.536.0",
+        "lucide-vue-next": "^0.541.0",
         "naive-ui": "^2.42.0",
         "unplugin-auto-import": "^20.0.0",
         "unplugin-vue-components": "^29.0.0",
-        "vue": "^3.5.18"
+        "vue": "^3.5.19"
     }
 }

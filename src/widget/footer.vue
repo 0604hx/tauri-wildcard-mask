@@ -6,7 +6,7 @@
 
 <script setup>
     const props = defineProps({
-        text:{type:String, default:`<a style="text-decoration: none; font-weight: 600;" target="_blank" href="https://github.com/0604hx">集成显卡</a> 2009-{{year}}`}
+        text:{type:String, default:`<a style="text-decoration: none;" class="primary" target="_blank" href="https://github.com/0604hx">集成显卡</a> 2009-{{year}}`}
     })
 
     let html = props.text.replace(/{{year}}/g, new Date().getFullYear()).replace(/{{version}}/g, _VERSION_)

@@ -40,3 +40,6 @@ body {
 .clickable {
     cursor: pointer;
 }
+.primary {
+    color: var(--primary-color, var(--n-icon-color, var(--n-color-target, var(--n-loading-color, #18a058))));
+}

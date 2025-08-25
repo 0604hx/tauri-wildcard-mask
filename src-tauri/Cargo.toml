@@ -1,6 +1,5 @@
 [package]
 name = "wildcard-mask"
-version = "25.8.10"
 description = "基于Tauri、Vue的通配符掩码计算工具"
 authors = ["集成显卡/0604hx"]
 license = "MIT"

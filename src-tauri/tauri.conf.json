@@ -1,7 +1,7 @@
 {
     "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
     "productName": "通配符掩码计算器",
-    "version": "25.8.10",
+    "version": "../package.json",
     "identifier": "org.0604hx.wildcardMask",
     "build": {
         "frontendDist": "../dist",

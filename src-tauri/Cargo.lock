@@ -4490,7 +4490,7 @@ dependencies = [
 
 [[package]]
 name = "wildcard-mask"
-version = "25.8.10"
+version = "0.0.0"
 dependencies = [
  "serde",
  "serde_json",
